@@ -1,9 +1,8 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useState } from "react"
 import { motion } from "framer-motion"
-import { ArrowUpRight, Github, Linkedin, Mail, ExternalLink } from "lucide-react"
-import Link from "next/link"
+import { ArrowUpRight, Github, Linkedin, Mail, MapPin, ExternalLink } from "lucide-react"
 import Image from "next/image"
 import { ThemeToggle } from "@/components/theme-toggle"
 import dynamic from "next/dynamic"
@@ -23,7 +22,7 @@ export default function Home() {
 
   return (
     <div className="group/spotlight relative">
-      {/* Cursor spotlight glow */}
+      {/* Cursor spotlight */}
       <div
         className="pointer-events-none fixed inset-0 z-30 transition-opacity duration-300 lg:absolute"
         style={{
@@ -34,45 +33,43 @@ export default function Home() {
       <div className="mx-auto min-h-screen max-w-screen-xl px-6 py-12 font-sans md:px-12 md:py-20 lg:px-24 lg:py-0">
         <div className="lg:flex lg:justify-between lg:gap-4">
 
-          {/* ============ LEFT PANEL (STICKY) ============ */}
-          <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-1/2 lg:flex-col lg:justify-between lg:py-24">
+          {/* ===== LEFT PANEL (STICKY) ===== */}
+          <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[48%] lg:flex-col lg:justify-between lg:py-24">
             <div>
-              {/* Profile image */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5 }}
-                className="relative mb-8 w-28 h-28 rounded-full overflow-hidden ring-2 ring-primary/20 shadow-lg"
+                className="relative mb-6 w-24 h-24 rounded-full overflow-hidden ring-2 ring-primary/20 shadow-lg"
               >
-                <Image
-                  src="/profile.jpg"
-                  alt="Murewa Ajala"
-                  fill
-                  priority
-                  className="object-cover"
-                  sizes="112px"
-                />
+                <Image src="/profile.jpg" alt="Murewa Ajala" fill priority className="object-cover" sizes="96px" />
               </motion.div>
 
               <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
                 <a href="/" className="text-foreground hover:text-primary transition-colors">Murewa Ajala</a>
               </h1>
-              <h2 className="mt-3 text-lg font-medium tracking-tight text-foreground/90 sm:text-xl">
-                Technical Product Manager
-              </h2>
+              <h2 className="mt-3 text-lg font-medium tracking-tight text-foreground/90">Technical Product Manager</h2>
+              <p className="mt-1 text-sm text-muted-foreground">Fintech · Payments · Blockchain · AI · Platform & API</p>
               <p className="mt-4 max-w-xs leading-relaxed text-muted-foreground">
-                I build scalable SaaS platforms, AI-native products, and Web3 infrastructure that solve real problems.
+                I build and lead technical products at the intersection of product strategy and engineering execution.
               </p>
 
-              {/* Section Navigation */}
               <nav className="nav hidden lg:block" aria-label="In-page jump links">
                 <ul className="mt-16 w-max">
-                  {["about", "experience", "projects"].map((section) => (
-                    <li key={section}>
-                      <a className="group flex items-center py-3" href={`#${section}`}>
+                  {[
+                    { id: "profile", label: "Product Profile" },
+                    { id: "yami", label: "Yami" },
+                    { id: "blockchain", label: "Blockchain & Web3" },
+                    { id: "cardify", label: "Cardify" },
+                    { id: "arcturian", label: "Arcturian" },
+                    { id: "cortex-cubbes", label: "CortexAI & Cubbes" },
+                    { id: "toolkit", label: "Product Toolkit" },
+                  ].map((section) => (
+                    <li key={section.id}>
+                      <a className="group flex items-center py-3" href={`#${section.id}`}>
                         <span className="nav-indicator mr-4 h-px w-8 bg-muted-foreground/30 transition-all group-hover:w-16 group-hover:bg-primary group-focus-visible:w-16 group-focus-visible:bg-primary" />
                         <span className="nav-text text-xs font-bold uppercase tracking-widest text-muted-foreground group-hover:text-primary group-focus-visible:text-primary">
-                          {section}
+                          {section.label}
                         </span>
                       </a>
                     </li>
@@ -81,176 +78,262 @@ export default function Home() {
               </nav>
             </div>
 
-            {/* Social Links */}
             <ul className="ml-1 mt-8 flex items-center gap-5" aria-label="Social media">
-              <li>
-                <a href="https://github.com/shizzleclover" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-muted-foreground hover:text-foreground transition-colors">
-                  <Github className="h-6 w-6" />
-                </a>
-              </li>
-              <li>
-                <a href="https://www.linkedin.com/in/murewaajala/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-muted-foreground hover:text-foreground transition-colors">
-                  <Linkedin className="h-6 w-6" />
-                </a>
-              </li>
-              <li>
-                <a href="mailto:murewatajala@gmail.com" aria-label="Email" className="text-muted-foreground hover:text-foreground transition-colors">
-                  <Mail className="h-6 w-6" />
-                </a>
-              </li>
-              <li className="ml-2">
-                <ThemeToggle />
-              </li>
+              <li><a href="https://github.com/shizzleclover" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors"><Github className="h-5 w-5" /></a></li>
+              <li><a href="https://www.linkedin.com/in/murewaajala/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors"><Linkedin className="h-5 w-5" /></a></li>
+              <li><a href="mailto:murewatajala@gmail.com" className="text-muted-foreground hover:text-foreground transition-colors"><Mail className="h-5 w-5" /></a></li>
+              <li className="flex items-center gap-2 text-xs text-muted-foreground/70"><MapPin className="h-3.5 w-3.5" />Lagos, Nigeria</li>
+              <li className="ml-2"><ThemeToggle /></li>
             </ul>
           </header>
 
-          {/* ============ RIGHT PANEL (SCROLLABLE) ============ */}
-          <main id="content" className="pt-24 lg:w-1/2 lg:py-24">
+          {/* ===== RIGHT PANEL (SCROLLABLE) ===== */}
+          <main id="content" className="pt-24 lg:w-[52%] lg:py-24">
 
-            {/* ABOUT */}
-            <section id="about" className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24" aria-label="About me">
-              <StickyHeader>About</StickyHeader>
+            {/* 01 / PRODUCT PROFILE */}
+            <section id="profile" className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24">
+              <StickyHeader>01 / Product Profile</StickyHeader>
               <div className="space-y-4">
                 <p>
-                  I am a Technical Product Manager and former Lead Engineer with 5 years building products across fintech, edtech, clinical AI, and Web3. I own the full product lifecycle, from market discovery and technical scoping through delivery and iteration.
+                  I build and lead technical products at the intersection of product strategy and engineering. My experience spans fintech, payments, lending, AI, SaaS, and developer/platform infrastructure, with ownership from discovery and technical scoping through delivery and iteration.
                 </p>
-                <p>
-                  My core focus is on <HighlightLink>platform and developer experience</HighlightLink> work: API design, internal tooling, shared foundations, and the infrastructure that makes engineering teams faster.
-                </p>
-                <p>
-                  I think in <HighlightLink>MCP and agent interfaces</HighlightLink>, run AI-native workflows by default, and have shipped consistently in agile cross-functional teams where engineers are the primary customer. Currently building products at{" "}
-                  <HighlightLink href="https://cubbes.com">Cubbes Technologies</HighlightLink> (100k+ users) and my own ventures at{" "}
-                  <HighlightLink>Arcturian Limited</HighlightLink>.
-                </p>
-              </div>
-            </section>
 
-            {/* EXPERIENCE */}
-            <section id="experience" className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24" aria-label="Work experience">
-              <StickyHeader>Experience</StickyHeader>
-              <div>
-                <ol className="group/list">
-                  <ExperienceItem
-                    dateRange="2026"
-                    title="Technical PM & Web3 Lead"
-                    company="Jules Luxury"
-                    description="Directed product strategy for a dual Web2/Web3 luxury fashion ecosystem. Designed an automated pipeline where traditional online purchases invisibly mint Solana NFTs and allocate JLT token rewards. Managed dual EC2 and Vercel infrastructure, treasury operations, and admin tooling."
-                    tags={["Solana", "NFTs", "Next.js", "Tokenomics", "EC2"]}
-                  />
-                  <ExperienceItem
-                    dateRange="2026"
-                    title="Product Manager & Lead Dev"
-                    company="BMRMS"
-                    description="Owned the product vision for a Blockchain Medical Records Management System. Built the Next.js frontend and Solidity smart contracts. Delivered tamper-proof audit trails via IPFS storage and Ethereum, ensuring patient consent is permanently logged on-chain."
-                    tags={["Solidity", "IPFS", "React", "Node.js", "MongoDB"]}
-                  />
-                  <ExperienceItem
-                    dateRange="Jan 2026 - Present"
-                    title="Mobile Engineer (Product-Focused)"
-                    company="Cubbes Technologies"
-                    companyUrl="https://cubbes.com"
-                    description="Product-driven developer on Africa's top digital learning platform serving 100k+ users. Built the Pay fintech layer end-to-end (peer transfers, airtime top-ups) and a comprehensive AI study suite. Drove analytics instrumentation across 30+ core user actions."
-                    tags={["Flutter", "Fintech", "Analytics", "AI Features"]}
-                  />
-                  <ExperienceItem
-                    dateRange="2025 - Present"
-                    title="Co-Founder & Technical Product Lead"
-                    company="CortexAI"
-                    description="Leading product engineering for BRAIN, a retrieval-augmented AI framework for breast cancer diagnosis. Translated complex radiologist workflows into engineering PRDs. Built a React/Cornerstone.js frontend with DICOM rendering and a PHI-compliant backend API."
-                    tags={["PyTorch", "DICOM", "React", "Clinical AI"]}
-                  />
-                  <ExperienceItem
-                    dateRange="2025 - Present"
-                    title="Founder & Head of Product"
-                    company="Arcturian Limited"
-                    description="Tech venture studio building fintech and AI products for Africa. Defined product vision and roadmaps across Yami (P2P lending), Health OS (clinical AI copilot), and Basi (AI underwriting). Ran audit-and-fix cycles that resolved critical auth vulnerabilities pre-launch."
-                    tags={["Product Strategy", "NestJS", "PostgreSQL"]}
-                  />
-                  <ExperienceItem
-                    dateRange="Apr - Sep 2024"
-                    title="Product & Engineering Intern"
-                    company="Cardify (Fintech)"
-                    description="Contributed to a cross-border fintech processing 1M+ transactions. Identified a critical token expiry defect via support ticket analysis and helped rebuild the authentication flow. Introduced PR standards cutting review turnaround from 3 days to under 24 hours."
-                    tags={["Flutter", "BLoC", "Fintech", "Code Review"]}
-                  />
-                </ol>
-                <div className="mt-12">
-                  <Link href="/approach" className="inline-flex items-baseline font-semibold text-foreground group/link text-sm leading-tight hover:text-primary transition-colors">
-                    <span>Read My Full Approach{" "}
-                      <span className="inline-block">
-                        <ArrowUpRight className="inline-block h-4 w-4 shrink-0 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 ml-1" />
-                      </span>
-                    </span>
-                  </Link>
-                </div>
-              </div>
-            </section>
+                <h3 className="!mt-8 text-sm font-bold uppercase tracking-widest text-foreground">Core product strengths</h3>
+                <ul className="space-y-2 text-sm">
+                  <li className="flex gap-2"><span className="text-primary mt-1">&#9656;</span><span>Product strategy, vision, roadmapping, PRDs, backlog prioritisation, and delivery sequencing.</span></li>
+                  <li className="flex gap-2"><span className="text-primary mt-1">&#9656;</span><span><Hl>Fintech and payments:</Hl> payment rails, wallets, KYC, lending, transaction flows, and financial infrastructure.</span></li>
+                  <li className="flex gap-2"><span className="text-primary mt-1">&#9656;</span><span><Hl>Technical product management:</Hl> REST/GraphQL APIs, system architecture, API contracts, platform foundations, and developer experience.</span></li>
+                  <li className="flex gap-2"><span className="text-primary mt-1">&#9656;</span><span>Cross-functional leadership across founders, engineers, ML teams, clinicians, designers, and operational stakeholders.</span></li>
+                  <li className="flex gap-2"><span className="text-primary mt-1">&#9656;</span><span><Hl>Blockchain/Web3:</Hl> Ethereum ecosystem, Solidity, DeFi concepts, smart-contract-oriented product development, and blockchain projects.</span></li>
+                </ul>
 
-            {/* PROJECTS */}
-            <section id="projects" className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24" aria-label="Selected projects">
-              <StickyHeader>Projects</StickyHeader>
-              <div>
-                <ul className="group/list">
-                  <ProjectItem
-                    title="Yami P2P Lending"
-                    url="https://yami.finance/demo"
-                    description="My own product venture tackling the student credit gap. Architected a 1:1 order-book matching marketplace with a proprietary behavioral trust scoring framework. 530+ automated tests, 17 database migrations, Paystack Ideathon finalist."
-                    tags={["NestJS", "Flutter", "PostgreSQL", "Redis"]}
-                    meta="Founder / Paystack Ideathon Finalist"
-                  />
-                  <ProjectItem
-                    title="BMRMS"
-                    url="https://github.com/shizzleclover/BMRMS-BE/"
-                    description="Blockchain Medical Records Management System. Built the Next.js frontend, Node.js backend, and Ethereum Solidity smart contracts. Patient consent and record access are permanently logged on-chain via IPFS, ensuring tamper-proof audit trails."
-                    tags={["Solidity", "IPFS", "React", "Node.js", "MongoDB"]}
-                    meta="PM & Lead Dev"
-                  />
-                  <ProjectItem
-                    title="Jules Luxury Fashion"
-                    description="Dual Web2/Web3 luxury e-commerce ecosystem. Automated Solana NFT minting from traditional purchases, Super Rare gamified drops, JLT crypto rewards, and full treasury management admin panels."
-                    tags={["Solana", "Next.js", "NFTs", "Vercel / EC2"]}
-                    meta="TPM & Web3 Architect"
-                    notice="Repository access disabled by project owner."
-                  />
-                  <ProjectItem
-                    title="BRAIN (CortexAI)"
-                    description="Explainable AI diagnostic framework for breast cancer using mammography. Modified SwinV2 Transformer with FAISS case retrieval, Cornerstone.js DICOM viewer, and PHI-compliant data routing. UCH clinical validation in preparation."
-                    tags={["PyTorch", "SwinV2", "FAISS", "Cornerstone.js"]}
-                    meta="Co-Founder / Technical Lead"
-                    notice="Private repository. Pre-publication research under NDA."
-                  />
-                  <ProjectItem
-                    title="CineAfrica"
-                    description="Full streaming platform built end-to-end. Frontend (Next.js), backend (Node.js), payment infrastructure (Paystack, Flutterwave, Stripe), anti-piracy tooling, and CI/CD deployment pipeline."
-                    tags={["Next.js", "Node.js", "Docker", "Stripe"]}
-                    meta="Technical Lead"
-                    notice="Codebase handed over to client post-delivery."
-                  />
-                  <ProjectItem
-                    title="Suncoop Solar Finance"
-                    description="Full-stack solar finance PWA covering onboarding, KYC (Prembly/VerifyME), wallet funding, BNPL checkout, and solar crowdfunding. Integrated Nomba OAuth2 payments and Sendchamp messaging."
-                    tags={["NestJS", "Next.js", "PostgreSQL", "Fly.io"]}
-                    meta="Full-Stack / Client Project"
-                    notice="Codebase handed over to client post-delivery."
-                  />
+                <h3 className="!mt-8 text-sm font-bold uppercase tracking-widest text-foreground">Selected experience</h3>
+                <ul className="space-y-1.5 text-sm">
+                  <li><Hl>Arcturian Limited</Hl> — Founder & Head of Product</li>
+                  <li><Hl>CortexAI</Hl> — Co-Founder & Technical Product Lead</li>
+                  <li><Hl>Cubbes Technologies</Hl> — Mobile Engineer (Product-Focused)</li>
+                  <li><Hl>Cardify</Hl> — Mobile Engineering Lead & Agile PM</li>
                 </ul>
               </div>
             </section>
 
-            {/* FOOTER ON MOBILE */}
-            <footer className="max-w-md pb-16 text-sm text-muted-foreground/80 sm:pb-0">
-              <p>
-                Built with <HighlightLink href="https://nextjs.org">Next.js</HighlightLink>,{" "}
-                <HighlightLink href="https://tailwindcss.com">Tailwind CSS</HighlightLink>, and{" "}
-                <HighlightLink href="https://www.framer.com/motion/">Framer Motion</HighlightLink>. Deployed on{" "}
-                <HighlightLink href="https://vercel.com">Vercel</HighlightLink>.
+            {/* 02 / YAMI */}
+            <section id="yami" className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24">
+              <StickyHeader>02 / Yami</StickyHeader>
+              <div>
+                <div className="group relative mb-8 pb-1 transition-all lg:hover:!opacity-100">
+                  <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition lg:-inset-x-6 lg:block lg:group-hover:bg-card lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg" />
+                  <div className="relative z-10">
+                    <div className="flex flex-wrap items-center gap-2 mb-1">
+                      <h3 className="text-lg font-semibold text-foreground">P2P Student Lending Marketplace</h3>
+                    </div>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-primary mb-4">
+                      Founder / Product Lead & Primary Backend Engineer · Paystack Ideathon 2025 Finalist
+                    </p>
+
+                    <p className="text-sm mb-4">Yami is a peer-to-peer lending marketplace designed around student financing. The product concept combines lending, trust scoring, KYC, fraud controls, dispute resolution, and direct financial flows into a single product experience.</p>
+
+                    <h4 className="text-xs font-bold uppercase tracking-widest text-foreground mt-6 mb-3">Product ownership</h4>
+                    <ul className="space-y-1.5 text-sm">
+                      <li className="flex gap-2"><span className="text-primary mt-0.5">&#9656;</span>Scoped the end-to-end lending marketplace and defined the product model.</li>
+                      <li className="flex gap-2"><span className="text-primary mt-0.5">&#9656;</span>Designed the trust-scoring framework to create behavioral credit infrastructure for borrowers.</li>
+                      <li className="flex gap-2"><span className="text-primary mt-0.5">&#9656;</span>Defined dispute-resolution and fraud-detection mechanisms around lending transactions.</li>
+                      <li className="flex gap-2"><span className="text-primary mt-0.5">&#9656;</span>Scoped KYC API integrations and the financial workflow connecting borrowers, lenders, and institutional payment flows.</li>
+                    </ul>
+
+                    <h4 className="text-xs font-bold uppercase tracking-widest text-foreground mt-6 mb-3">Technical execution</h4>
+                    <ul className="space-y-1.5 text-sm">
+                      <li className="flex gap-2"><span className="text-primary mt-0.5">&#9656;</span>Architected the platform around a 1:1 order-book lending model.</li>
+                      <li className="flex gap-2"><span className="text-primary mt-0.5">&#9656;</span>Delivered 530+ automated tests and 17 database migrations through a phased build.</li>
+                      <li className="flex gap-2"><span className="text-primary mt-0.5">&#9656;</span>Designed the system with financial transaction integrity and Nigerian-specific lending considerations.</li>
+                    </ul>
+
+                    <div className="mt-6 flex flex-wrap gap-3">
+                      <a href="https://yami.finance/demo" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-foreground transition-colors">
+                        Interactive Demo <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    </div>
+
+                    <ul className="mt-4 flex flex-wrap">
+                      {["NestJS", "Flutter", "PostgreSQL", "Redis", "Paystack"].map(t => <Tag key={t}>{t}</Tag>)}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* 03 / BLOCKCHAIN & WEB3 */}
+            <section id="blockchain" className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24">
+              <StickyHeader>03 / Blockchain & Web3</StickyHeader>
+              <div className="space-y-4">
+                <p>My blockchain experience includes hands-on work with blockchain projects, including Ethereum, Solidity, DeFi, and decentralized application architecture.</p>
+
+                <h4 className="!mt-6 text-xs font-bold uppercase tracking-widest text-foreground">Areas of experience</h4>
+                <ul className="space-y-1.5 text-sm">
+                  <li className="flex gap-2"><span className="text-primary mt-0.5">&#9656;</span>Ethereum ecosystem and decentralized application architecture.</li>
+                  <li className="flex gap-2"><span className="text-primary mt-0.5">&#9656;</span>Solidity and smart-contract development.</li>
+                  <li className="flex gap-2"><span className="text-primary mt-0.5">&#9656;</span>DeFi primitives, decentralized financial product models, and on-chain transaction concepts.</li>
+                  <li className="flex gap-2"><span className="text-primary mt-0.5">&#9656;</span>Product thinking for blockchain: translating protocol and smart-contract capabilities into user-facing products.</li>
+                </ul>
+
+                <h4 className="!mt-6 text-xs font-bold uppercase tracking-widest text-foreground">Product perspective</h4>
+                <p className="text-sm">My approach to Web3 product work is to treat the protocol layer, smart-contract constraints, user experience, security considerations, and economic incentives as one product system. This lets me work across both the product and engineering conversations rather than treating blockchain as a standalone technical layer.</p>
+
+                {/* BMRMS + Jules inline */}
+                <h4 className="!mt-6 text-xs font-bold uppercase tracking-widest text-foreground">Project evidence</h4>
+                <ol className="group/list mt-2">
+                  <ProjectCard
+                    title="BMRMS"
+                    subtitle="Blockchain Medical Records Management System"
+                    role="PM & Lead Developer"
+                    url="https://github.com/shizzleclover/BMRMS-BE/"
+                    description="Built the Next.js frontend, Node.js backend, and Ethereum Solidity smart contracts. Patient consent and record access are permanently logged on-chain via IPFS, ensuring tamper-proof audit trails."
+                    tags={["Solidity", "IPFS", "React", "Node.js", "MongoDB"]}
+                  />
+                  <ProjectCard
+                    title="Jules Luxury Fashion"
+                    subtitle="Dual Web2/Web3 Luxury E-Commerce"
+                    role="TPM & Web3 Architect"
+                    description="Directed product strategy for a luxury ecosystem. Designed an automated pipeline where purchases invisibly mint Solana NFTs and allocate JLT token rewards. Managed dual EC2/Vercel infrastructure and treasury operations."
+                    tags={["Solana", "NFTs", "Next.js", "Tokenomics"]}
+                    notice="Repository access disabled by project owner."
+                  />
+                </ol>
+              </div>
+            </section>
+
+            {/* 04 / CARDIFY */}
+            <section id="cardify" className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24">
+              <StickyHeader>04 / Cardify</StickyHeader>
+              <div className="group relative pb-1 transition-all lg:hover:!opacity-100">
+                <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition lg:-inset-x-6 lg:block lg:group-hover:bg-card lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg" />
+                <div className="relative z-10">
+                  <h3 className="text-lg font-semibold text-foreground">Cross-border Fintech & Payments</h3>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-primary mb-4">Mobile Engineering Lead & Agile PM · 5-person team</p>
+
+                  <p className="text-sm mb-4">Cardify was a cross-border fintech product processing more than 1M transactions across 5+ currencies, with product areas spanning payments, KYC, and card management.</p>
+
+                  <h4 className="text-xs font-bold uppercase tracking-widest text-foreground mt-6 mb-3">What I owned</h4>
+                  <ul className="space-y-1.5 text-sm">
+                    <li className="flex gap-2"><span className="text-primary mt-0.5">&#9656;</span>Led sprint planning, backlog grooming, and technical refinement.</li>
+                    <li className="flex gap-2"><span className="text-primary mt-0.5">&#9656;</span>Delivered 50+ production screens across payments, KYC, and card-management flows.</li>
+                    <li className="flex gap-2"><span className="text-primary mt-0.5">&#9656;</span>Analyzed support-ticket patterns to identify a token-expiry defect affecting authentication and onboarding.</li>
+                    <li className="flex gap-2"><span className="text-primary mt-0.5">&#9656;</span>Reprioritized the backlog and led the rebuild of the authentication flow, removing the top driver of user support tickets.</li>
+                    <li className="flex gap-2"><span className="text-primary mt-0.5">&#9656;</span>Introduced PR standards and weekly code review cadence, reducing average review turnaround from 3 days to under 24 hours.</li>
+                  </ul>
+
+                  <ul className="mt-4 flex flex-wrap">
+                    {["Flutter", "BLoC", "Payments", "KYC", "Cards"].map(t => <Tag key={t}>{t}</Tag>)}
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            {/* 05 / ARCTURIAN */}
+            <section id="arcturian" className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24">
+              <StickyHeader>05 / Arcturian</StickyHeader>
+              <div className="group relative pb-1 transition-all lg:hover:!opacity-100">
+                <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition lg:-inset-x-6 lg:block lg:group-hover:bg-card lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg" />
+                <div className="relative z-10">
+                  <h3 className="text-lg font-semibold text-foreground">Fintech & AI Venture Studio</h3>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-primary mb-4">Founder & Head of Product</p>
+
+                  <h4 className="text-xs font-bold uppercase tracking-widest text-foreground mb-3">Product leadership</h4>
+                  <ul className="space-y-1.5 text-sm">
+                    <li className="flex gap-2"><span className="text-primary mt-0.5">&#9656;</span>Defined product vision, strategy, and roadmap across portfolio ventures including Yami, Health OS, and Basi.</li>
+                    <li className="flex gap-2"><span className="text-primary mt-0.5">&#9656;</span>Owned scoping, backlog prioritisation, and delivery sequencing across multiple product workstreams.</li>
+                    <li className="flex gap-2"><span className="text-primary mt-0.5">&#9656;</span>Established ProductOps and QA processes across the studio.</li>
+                    <li className="flex gap-2"><span className="text-primary mt-0.5">&#9656;</span>Led structured audit-and-fix cycles addressing critical platform vulnerabilities before production.</li>
+                    <li className="flex gap-2"><span className="text-primary mt-0.5">&#9656;</span>Scoped third-party integrations across BaaS, KYC, and payment rails and managed vendor relationships and commercial contracts.</li>
+                  </ul>
+
+                  <ul className="mt-4 flex flex-wrap">
+                    {["Product Strategy", "NestJS", "PostgreSQL", "BaaS", "KYC"].map(t => <Tag key={t}>{t}</Tag>)}
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            {/* 06 / CORTEXAI & CUBBES */}
+            <section id="cortex-cubbes" className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24">
+              <StickyHeader>06 / CortexAI & Cubbes</StickyHeader>
+              <div className="space-y-12">
+                {/* CortexAI */}
+                <div className="group relative pb-1 transition-all lg:hover:!opacity-100">
+                  <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition lg:-inset-x-6 lg:block lg:group-hover:bg-card lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg" />
+                  <div className="relative z-10">
+                    <h3 className="text-lg font-semibold text-foreground">CortexAI</h3>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-primary mb-4">Co-Founder & Technical Product Lead</p>
+                    <p className="text-sm mb-4">Owned the roadmap and technical requirements for the clinical user layer of an AI research product. Translated radiologist workflows into scoped engineering PRDs and coordinated delivery across ML, clinical, and product workstreams.</p>
+                    <ul className="space-y-1.5 text-sm">
+                      <li className="flex gap-2"><span className="text-primary mt-0.5">&#9656;</span>Aligned ML engineers, clinical radiologists, and product stakeholders around real diagnostic workflows.</li>
+                      <li className="flex gap-2"><span className="text-primary mt-0.5">&#9656;</span>Scoped a PHI-compliant backend API and DICOM routing layer covering metadata handling and audit logging.</li>
+                      <li className="flex gap-2"><span className="text-primary mt-0.5">&#9656;</span>Defined the clinical annotation environment and structured AI prediction interface for traceable model review.</li>
+                    </ul>
+                    <ul className="mt-4 flex flex-wrap">
+                      {["PyTorch", "DICOM", "React", "Clinical AI", "FAISS"].map(t => <Tag key={t}>{t}</Tag>)}
+                    </ul>
+                    <p className="mt-3 text-xs italic text-muted-foreground/70">Private repository. Pre-publication research under NDA.</p>
+                  </div>
+                </div>
+
+                {/* Cubbes */}
+                <div className="group relative pb-1 transition-all lg:hover:!opacity-100">
+                  <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition lg:-inset-x-6 lg:block lg:group-hover:bg-card lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg" />
+                  <div className="relative z-10">
+                    <h3 className="text-lg font-semibold text-foreground">Cubbes Technologies</h3>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-primary mb-4">Mobile Engineer (Product-Focused) · 100,000+ users</p>
+                    <p className="text-sm mb-4">End-to-end delivery of the Pay fintech layer and AI study suite on Africa's top digital learning platform, from product specification through production.</p>
+                    <ul className="space-y-1.5 text-sm">
+                      <li className="flex gap-2"><span className="text-primary mt-0.5">&#9656;</span>Delivered peer transfers, fee payments, airtime top-ups, and AI study features.</li>
+                      <li className="flex gap-2"><span className="text-primary mt-0.5">&#9656;</span>Drove analytics instrumentation across 30+ core user actions to support structured discovery and iteration.</li>
+                      <li className="flex gap-2"><span className="text-primary mt-0.5">&#9656;</span>Led platform architecture changes and core-flow redesigns to reduce complexity and improve performance.</li>
+                      <li className="flex gap-2"><span className="text-primary mt-0.5">&#9656;</span>Owned feature test-coverage criteria and maintained multi-week production stability across release cycles.</li>
+                    </ul>
+                    <ul className="mt-4 flex flex-wrap">
+                      {["Flutter", "Fintech", "Analytics", "AI Features"].map(t => <Tag key={t}>{t}</Tag>)}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* 07 / PRODUCT TOOLKIT */}
+            <section id="toolkit" className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24">
+              <StickyHeader>07 / Product Toolkit</StickyHeader>
+              <div className="space-y-6">
+                <ToolkitGroup
+                  title="Strategy & discovery"
+                  items={["Product strategy", "Roadmapping", "PRD authoring", "Product discovery", "Prioritisation", "Backlog management", "Agile/Scrum", "Analytics instrumentation", "ProductOps", "Stakeholder alignment"]}
+                />
+                <ToolkitGroup
+                  title="Technical product"
+                  items={["REST & GraphQL API design", "API contract scoping", "System architecture", "Internal tooling", "Design systems", "CI/CD", "Technical documentation", "Developer experience"]}
+                />
+                <ToolkitGroup
+                  title="Fintech & regulated products"
+                  items={["Payments", "KYC", "Lending", "Financial infrastructure", "Stripe", "Paystack", "Flutterwave", "PHI/compliance-aware products"]}
+                />
+                <ToolkitGroup
+                  title="AI & blockchain"
+                  items={["RAG", "LLM integration", "Agentic workflows", "MCP", "PyTorch", "Ethereum", "Solidity", "DeFi", "Decentralized applications"]}
+                />
+              </div>
+            </section>
+
+            {/* CLOSING / FOOTER */}
+            <footer className="max-w-md pb-16 text-sm text-muted-foreground sm:pb-0">
+              <p className="mb-6 text-foreground/80">
+                I bring a technical engineering foundation into product management: I can frame customer and business problems, translate them into product requirements, reason about architecture and constraints with engineers, and stay close enough to implementation to drive products through delivery.
+              </p>
+              <p className="text-muted-foreground/60">
+                Built with <Hl href="https://nextjs.org">Next.js</Hl>, <Hl href="https://tailwindcss.com">Tailwind CSS</Hl>, and <Hl href="https://www.framer.com/motion/">Framer Motion</Hl>.
               </p>
             </footer>
           </main>
         </div>
       </div>
 
-      {/* Subtle FluidGlass background */}
       <div className="fixed inset-0 pointer-events-none z-0 opacity-10">
         <FluidGlass mode="lens" lensProps={{ scale: 0.25, ior: 1.15, thickness: 5, chromaticAberration: 0.1, anisotropy: 0.01 }} />
       </div>
@@ -258,7 +341,7 @@ export default function Home() {
   )
 }
 
-/* ========== REUSABLE COMPONENTS ========== */
+/* ========== COMPONENTS ========== */
 
 function StickyHeader({ children }: { children: React.ReactNode }) {
   return (
@@ -268,84 +351,45 @@ function StickyHeader({ children }: { children: React.ReactNode }) {
   )
 }
 
-function HighlightLink({ href, children }: { href?: string; children: React.ReactNode }) {
-  if (href) {
-    return <a href={href} target="_blank" rel="noopener noreferrer" className="font-medium text-foreground hover:text-primary transition-colors">{children}</a>
-  }
+function Hl({ href, children }: { href?: string; children: React.ReactNode }) {
+  if (href) return <a href={href} target="_blank" rel="noopener noreferrer" className="font-medium text-foreground hover:text-primary transition-colors">{children}</a>
   return <span className="font-medium text-foreground">{children}</span>
 }
 
-function ExperienceItem({
-  dateRange, title, company, companyUrl, description, tags,
-}: {
-  dateRange: string; title: string; company: string; companyUrl?: string; description: string; tags: string[]
-}) {
+function Tag({ children }: { children: React.ReactNode }) {
+  return <li className="mr-1.5 mt-2"><div className="flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-medium leading-5 text-primary">{children}</div></li>
+}
+
+function ToolkitGroup({ title, items }: { title: string; items: string[] }) {
   return (
-    <li className="mb-12">
-      <div className="group relative grid pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
-        <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-card lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg" />
-        <header className="z-10 mb-2 mt-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground sm:col-span-2">
-          {dateRange}
-        </header>
-        <div className="z-10 sm:col-span-6">
-          <h3 className="font-medium leading-snug text-foreground">
-            <div>
-              {companyUrl ? (
-                <a className="inline-flex items-baseline font-medium leading-tight text-foreground group/link text-base hover:text-primary transition-colors" href={companyUrl} target="_blank" rel="noopener noreferrer">
-                  <span>{title} · <span className="inline-block">{company}<ArrowUpRight className="inline-block h-4 w-4 shrink-0 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 ml-1 translate-y-px" /></span></span>
-                </a>
-              ) : (
-                <span className="inline-flex items-baseline font-medium leading-tight text-foreground text-base">{title} · {company}</span>
-              )}
-            </div>
-          </h3>
-          <p className="mt-2 text-sm leading-normal">{description}</p>
-          <ul className="mt-2 flex flex-wrap" aria-label="Technologies used">
-            {tags.map((tag) => (
-              <li key={tag} className="mr-1.5 mt-2">
-                <div className="flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-medium leading-5 text-primary">{tag}</div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </li>
+    <div>
+      <h4 className="text-xs font-bold uppercase tracking-widest text-foreground mb-3">{title}</h4>
+      <ul className="flex flex-wrap">
+        {items.map(item => <Tag key={item}>{item}</Tag>)}
+      </ul>
+    </div>
   )
 }
 
-function ProjectItem({
-  title, url, description, tags, meta, notice,
-}: {
-  title: string; url?: string; description: string; tags: string[]; meta: string; notice?: string
+function ProjectCard({ title, subtitle, role, url, description, tags, notice }: {
+  title: string; subtitle: string; role: string; url?: string; description: string; tags: string[]; notice?: string
 }) {
   return (
-    <li className="mb-12">
-      <div className="group relative grid gap-4 pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
-        <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-card lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg" />
-        <div className="z-10 sm:order-2 sm:col-span-6">
-          <h3>
+    <li className="mb-8">
+      <div className="group relative pb-1 transition-all lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
+        <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition lg:-inset-x-6 lg:block lg:group-hover:bg-card lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg" />
+        <div className="relative z-10">
+          <h4 className="font-medium text-foreground">
             {url ? (
-              <a className="inline-flex items-baseline font-medium leading-tight text-foreground group/link text-base hover:text-primary transition-colors" href={url} target="_blank" rel="noopener noreferrer">
+              <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-baseline group/link hover:text-primary transition-colors">
                 <span>{title}{" "}<span className="inline-block"><ArrowUpRight className="inline-block h-4 w-4 shrink-0 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 ml-1 translate-y-px" /></span></span>
               </a>
-            ) : (
-              <span className="inline-flex items-baseline font-medium leading-tight text-foreground text-base">{title}</span>
-            )}
-          </h3>
-          <p className="mt-2 text-sm leading-normal">{description}</p>
-          {notice && (
-            <p className="mt-2 text-xs italic text-muted-foreground/70">{notice}</p>
-          )}
-          <ul className="mt-2 flex flex-wrap" aria-label="Technologies used">
-            {tags.map((tag) => (
-              <li key={tag} className="mr-1.5 mt-2">
-                <div className="flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-medium leading-5 text-primary">{tag}</div>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="z-10 sm:order-1 sm:col-span-2 flex items-start">
-          <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mt-1">{meta}</span>
+            ) : title}
+          </h4>
+          <p className="text-xs text-muted-foreground">{subtitle} · {role}</p>
+          <p className="mt-2 text-sm">{description}</p>
+          {notice && <p className="mt-2 text-xs italic text-muted-foreground/70">{notice}</p>}
+          <ul className="mt-2 flex flex-wrap">{tags.map(t => <Tag key={t}>{t}</Tag>)}</ul>
         </div>
       </div>
     </li>
