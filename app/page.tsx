@@ -1,814 +1,353 @@
 "use client"
 
+import { useEffect, useRef, useState } from "react"
 import { motion } from "framer-motion"
-import { Mail, Github, Linkedin, MessageCircle, ExternalLink, FileText } from "lucide-react"
-import Image from "next/image"
+import { ArrowUpRight, Github, Linkedin, Mail, ExternalLink } from "lucide-react"
 import Link from "next/link"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import Image from "next/image"
 import { ThemeToggle } from "@/components/theme-toggle"
 import dynamic from "next/dynamic"
 
 const FluidGlass = dynamic(() => import("@/components/fluid-glass"), { ssr: false })
 
-const fadeInUp = {
-  initial: { opacity: 0, y: 20 },
-  animate: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-}
-
-const staggerContainer = {
-  animate: {
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-}
-
 export default function Home() {
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
+
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      setMousePosition({ x: e.clientX, y: e.clientY })
+    }
+    window.addEventListener("mousemove", handleMouseMove)
+    return () => window.removeEventListener("mousemove", handleMouseMove)
+  }, [])
+
   return (
-    <main className="min-h-screen bg-background">
-      {/* Theme Toggle */}
-      <div className="fixed top-6 right-6 z-50">
-        <ThemeToggle />
-      </div>
+    <div className="group/spotlight relative">
+      {/* Cursor spotlight glow */}
+      <div
+        className="pointer-events-none fixed inset-0 z-30 transition-opacity duration-300 lg:absolute"
+        style={{
+          background: `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(56, 189, 248, 0.06), transparent 80%)`,
+        }}
+      />
 
-      <div className="relative overflow-hidden">
-        {/* FluidGlass component */}
-        <div className="absolute inset-0 opacity-30 pointer-events-none">
-          <FluidGlass
-            mode="lens"
-            lensProps={{
-              scale: 0.25,
-              ior: 1.15,
-              thickness: 5,
-              chromaticAberration: 0.1,
-              anisotropy: 0.01,
-            }}
-          />
-        </div>
+      <div className="mx-auto min-h-screen max-w-screen-xl px-6 py-12 font-sans md:px-12 md:py-20 lg:px-24 lg:py-0">
+        <div className="lg:flex lg:justify-between lg:gap-4">
 
-        {/* Hero Section */}
-        <motion.section
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="min-h-[80vh] flex flex-col justify-center items-center relative py-20"
-        >
-          <div className="max-w-3xl relative z-10 text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.5 }}
-              className="inline-block px-4 py-2 bg-muted/50 rounded-full text-sm mb-6 border border-border/50"
-            >
-              Mobile Developer • Product Manager • Team Lead
-            </motion.div>
-
-            <h1 className="text-5xl md:text-6xl font-bold text-foreground tracking-tight text-balance">Murewa Ajala</h1>
-            <p className="text-xl md:text-2xl text-muted-foreground text-balance leading-relaxed">
-              Mobile Developer & Technical Product Leader specializing in Flutter and React Native
-            </p>
-            <p className="text-lg text-foreground leading-relaxed max-w-3xl text-pretty mx-auto">
-              I build production-ready mobile applications and lead engineering teams to deliver scalable products. With
-              expertise in Flutter and React Native, I bridge technical execution with product strategy, turning complex
-              requirements into elegant mobile experiences.
-            </p>
-
-            {/* Contact Links */}
-            <div className="flex flex-wrap gap-3 pt-4 justify-center">
-              <Button variant="outline" size="sm" asChild>
-                <a href="mailto:murewatajala@gmail.com" className="flex items-center gap-2">
-                  <Mail className="h-4 w-4" />
-                  Email
-                </a>
-              </Button>
-              <Button variant="outline" size="sm" asChild>
-                <a
-                  href="https://wa.me/2349012995866"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  WhatsApp
-                </a>
-              </Button>
-              <Button variant="outline" size="sm" asChild>
-                <a
-                  href="https://github.com/shizzleclover"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2"
-                >
-                  <Github className="h-4 w-4" />
-                  GitHub
-                </a>
-              </Button>
-              <Button variant="outline" size="sm" asChild>
-                <a
-                  href="https://www.linkedin.com/in/murewa-ajala"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2"
-                >
-                  <Linkedin className="h-4 w-4" />
-                  LinkedIn
-                </a>
-              </Button>
-              <Button variant="outline" size="sm" asChild>
-                <a
-                  href="https://medium.com/@murewatajala"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2"
-                >
-                  <FileText className="h-4 w-4" />
-                  Medium
-                </a>
-              </Button>
-            </div>
-
-            <div className="pt-4">
-              <Link href="/contact">
-                <Button className="gap-2">
-                  Get in Touch <ExternalLink className="h-4 w-4" />
-                </Button>
-              </Link>
-              <Link href="/approach" className="ml-3">
-                <Button variant="outline" className="gap-2 bg-transparent">
-                  My Approach <ExternalLink className="h-4 w-4" />
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </motion.section>
-      </div>
-
-      {/* Navigation Divider */}
-      <div className="container max-w-4xl mx-auto px-6">
-        <div className="border-t border-border" />
-      </div>
-
-      {/* Experience Section */}
-      <motion.section
-        className="container max-w-4xl mx-auto px-6 py-16"
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true, margin: "-100px" }}
-        variants={staggerContainer}
-      >
-        <motion.h2 variants={fadeInUp} className="text-sm uppercase tracking-wider text-muted-foreground mb-8">
-          Experience
-        </motion.h2>
-
-        <div className="space-y-12">
-          <motion.div variants={fadeInUp} className="space-y-3">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <h3 className="text-xl font-semibold text-foreground">Software Developer (Flutter)</h3>
-                <p className="text-muted-foreground">Savertech Nigeria Limited · Apr 2024 - Present</p>
-              </div>
-            </div>
-            <ul className="space-y-3 text-foreground leading-relaxed">
-              <li className="pl-4 border-l-2 border-border hover:border-foreground/20 transition-colors">
-                Build production mobile applications using Flutter with modern state management patterns (Riverpod,
-                Provider)
-              </li>
-              <li className="pl-4 border-l-2 border-border hover:border-foreground/20 transition-colors">
-                Architect and implement REST API integrations with PHP backends and Firebase cloud services for
-                authentication, storage, and real-time features
-              </li>
-              <li className="pl-4 border-l-2 border-border hover:border-foreground/20 transition-colors">
-                Led authentication feature development for Cardify app, implementing secure login flows and session
-                management
-              </li>
-              <li className="pl-4 border-l-2 border-border hover:border-foreground/20 transition-colors">
-                Collaborate with cross-functional teams on multiple projects, contributing to team velocity and project
-                success
-              </li>
-            </ul>
-            <div className="flex flex-wrap gap-2 pt-2">
-              <Badge>Flutter</Badge>
-              <Badge>Riverpod</Badge>
-              <Badge>Firebase</Badge>
-              <Badge>REST APIs</Badge>
-              <Badge>PHP Backend</Badge>
-              <Badge>Mobile Architecture</Badge>
-            </div>
-          </motion.div>
-
-          <motion.div variants={fadeInUp} className="space-y-3">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <h3 className="text-xl font-semibold text-foreground">Product Manager & Mobile Development Lead</h3>
-                <p className="text-muted-foreground">Owltech</p>
-              </div>
-            </div>
-            <p className="text-foreground leading-relaxed">
-              Owltech is a product development company building innovative mobile and web solutions across multiple
-              domains. Led product strategy and mobile development for projects including Checky (self-checkout mobile
-              app) and Study Hive (education platform).
-            </p>
-            <ul className="space-y-3 text-foreground leading-relaxed">
-              <li className="pl-4 border-l-2 border-border hover:border-foreground/20 transition-colors">
-                Led product direction, requirements breakdown, sprint planning, and overall project execution for mobile
-                and web applications
-              </li>
-              <li className="pl-4 border-l-2 border-border hover:border-foreground/20 transition-colors">
-                Architected and developed mobile applications using React Native and Flutter, establishing code
-                standards and component libraries for mobile teams
-              </li>
-              <li className="pl-4 border-l-2 border-border hover:border-foreground/20 transition-colors">
-                Coordinated cross-functional teams (mobile, backend, AI/ML) to align technical decisions, ensure smooth
-                API integrations, and deliver functional prototypes under tight deadlines
-              </li>
-              <li className="pl-4 border-l-2 border-border hover:border-foreground/20 transition-colors">
-                Managed task delegation, code reviews, and quality control across mobile development team to ensure
-                efficient delivery and maintainable codebases
-              </li>
-            </ul>
-            <div className="flex flex-wrap gap-2 pt-2">
-              <Badge>React Native</Badge>
-              <Badge>Flutter</Badge>
-              <Badge>Next.js</Badge>
-              <Badge>Mobile Team Leadership</Badge>
-              <Badge>Product Management</Badge>
-            </div>
-          </motion.div>
-
-          {/* Suncoop */}
-          <motion.div variants={fadeInUp} className="space-y-3">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <h3 className="text-xl font-semibold text-foreground">Technical Product Specialist</h3>
-                <p className="text-muted-foreground">Suncoop · Contract</p>
-              </div>
-            </div>
-            <ul className="space-y-3 text-foreground leading-relaxed">
-              <li className="pl-4 border-l-2 border-border hover:border-foreground/20 transition-colors">
-                Led 6-month strategic planning and feasibility study for renewable energy investment platform
-                integrating blockchain, biogas, solar, and BNPL services
-              </li>
-              <li className="pl-4 border-l-2 border-border hover:border-foreground/20 transition-colors">
-                Owned complete vendor and contractor analysis, assessing technical feasibility and project costs to
-                define initial budget and architecture
-              </li>
-              <li className="pl-4 border-l-2 border-border hover:border-foreground/20 transition-colors">
-                Developed functional prototypes to validate payment flows and uncover critical business blockers
-              </li>
-              <li className="pl-4 border-l-2 border-border hover:border-foreground/20 transition-colors">
-                Designed and deployed full-stack internal operations platform (Next.js, Node.js, Prisma) providing first
-                real-time analytics
-              </li>
-            </ul>
-          </motion.div>
-        </div>
-      </motion.section>
-
-      {/* Featured Projects */}
-      <motion.section
-        className="container max-w-4xl mx-auto px-6 py-16"
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true, margin: "-100px" }}
-        variants={staggerContainer}
-      >
-        <motion.h2 variants={fadeInUp} className="text-sm uppercase tracking-wider text-muted-foreground mb-8">
-          Featured Projects
-        </motion.h2>
-
-        <div className="grid gap-8">
-          <motion.div
-            variants={fadeInUp}
-            className="space-y-4 p-6 rounded-lg border border-border hover:border-foreground/20 transition-colors"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <h3 className="text-xl font-semibold text-foreground">Study Hive - Education Platform</h3>
-                <p className="text-sm text-muted-foreground mb-2">Next.js · Owltech Project</p>
-                <a
-                  href="https://studyhive-fe.vercel.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-sm text-foreground hover:text-muted-foreground transition-colors"
-                >
-                  View Live Site <ExternalLink className="h-3 w-3" />
-                </a>
-              </div>
-            </div>
-            <p className="text-foreground leading-relaxed">
-              Comprehensive online study platform where students access past questions, official class notes, and
-              community-created content in one place. Features include Notion-style collaborative note-taking, quiz
-              system built from real exam questions, request system for missing materials, and gamified reputation
-              leaderboard. Led product strategy and frontend architecture, implementing role-based access (students,
-              course reps, admins), content management workflows, and engagement mechanics to build an active student
-              community.
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <Badge>Next.js</Badge>
-              <Badge>Product Management</Badge>
-              <Badge>Community Platform</Badge>
-              <Badge>Gamification</Badge>
-              <Badge>Frontend Lead</Badge>
-            </div>
-          </motion.div>
-
-          {/* Text the Answer - Quiz App */}
-          <motion.div
-            variants={fadeInUp}
-            className="space-y-4 p-6 rounded-lg border border-border hover:border-foreground/20 transition-colors"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <h3 className="text-xl font-semibold text-foreground">Text the Answer - Quiz Mobile App</h3>
-                <p className="text-sm text-muted-foreground mb-2">Flutter · Solo Project</p>
-                <a
-                  href="https://github.com/shizzleclover"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-sm text-foreground hover:text-muted-foreground transition-colors"
-                >
-                  View on GitHub <ExternalLink className="h-3 w-3" />
-                </a>
-              </div>
-            </div>
-            <p className="text-foreground leading-relaxed">
-              Interactive mobile quiz application featuring engaging onboarding flows, comprehensive authentication
-              system with registration and password recovery, and user profile management. Built with Flutter featuring
-              a modern dark-themed UI with vibrant purple accent colors, smooth animations, and intuitive navigation
-              patterns. Demonstrates proficiency in Flutter state management, form validation, and mobile UI/UX best
-              practices.
-            </p>
-
-            {/* Flutter App Screenshots */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-4">
-              <div className="relative aspect-[9/19] rounded-lg overflow-hidden border border-border">
-                <Image
-                  src="/flutter-app-1.png"
-                  alt="Text the Answer onboarding screen"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 50vw, 25vw"
-                />
-              </div>
-              <div className="relative aspect-[9/19] rounded-lg overflow-hidden border border-border">
-                <Image
-                  src="/flutter-app-2.png"
-                  alt="Text the Answer registration screen"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 50vw, 25vw"
-                />
-              </div>
-              <div className="relative aspect-[9/19] rounded-lg overflow-hidden border border-border">
-                <Image
-                  src="/flutter-app-3.png"
-                  alt="Text the Answer sign in screen"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 50vw, 25vw"
-                />
-              </div>
-              <div className="relative aspect-[9/19] rounded-lg overflow-hidden border border-border">
-                <Image
-                  src="/flutter-app-4.png"
-                  alt="Text the Answer password reset screen"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 50vw, 25vw"
-                />
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              <Badge>Flutter</Badge>
-              <Badge>Mobile Development</Badge>
-              <Badge>Authentication</Badge>
-              <Badge>UI/UX Design</Badge>
-            </div>
-          </motion.div>
-
-          {/* Checky - Self-Checkout App */}
-          <motion.div
-            variants={fadeInUp}
-            className="space-y-4 p-6 rounded-lg border border-border hover:border-foreground/20 transition-colors"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <h3 className="text-xl font-semibold text-foreground">Checky - Self-Checkout Application</h3>
-                <p className="text-sm text-muted-foreground mb-2">React Native · Owltech Project</p>
-                <a
-                  href="https://github.com/shizzleclover"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-sm text-foreground hover:text-muted-foreground transition-colors"
-                >
-                  View on GitHub <ExternalLink className="h-3 w-3" />
-                </a>
-              </div>
-            </div>
-            <p className="text-foreground leading-relaxed">
-              Mobile-first self-checkout application enabling customers to scan and purchase items independently using
-              their smartphones. Built with React Native for cross-platform deployment, integrating barcode scanning,
-              real-time inventory updates, payment processing, and digital receipt generation. Led product strategy and
-              mobile development, coordinating with backend team for API integration. Streamlines retail checkout
-              process, reduces wait times, and improves customer experience.
-            </p>
-
-            {/* Video embed placeholder */}
-            <div className="relative aspect-video rounded-lg overflow-hidden border border-border bg-muted">
-              <video controls className="w-full h-full object-contain" poster="/self-checkout-app-demo.jpg">
-                <source src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/checky-demo-AVf6rR5XfxcBlKKQ53miXpCBgHHDBw.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              <Badge>React Native</Badge>
-              <Badge>Mobile Development</Badge>
-              <Badge>Payment Integration</Badge>
-              <Badge>Product Management</Badge>
-            </div>
-          </motion.div>
-
-          {/* Solemate - E-commerce Platform */}
-          <motion.div
-            variants={fadeInUp}
-            className="space-y-4 p-6 rounded-lg border border-border hover:border-foreground/20 transition-colors"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <h3 className="text-xl font-semibold text-foreground">Solemate - E-commerce Shoe Store</h3>
-                <p className="text-sm text-muted-foreground mb-2">Next.js · Solo Project</p>
-                <a
-                  href="https://github.com/shizzleclover"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-sm text-foreground hover:text-muted-foreground transition-colors"
-                >
-                  View on GitHub <ExternalLink className="h-3 w-3" />
-                </a>
-              </div>
-            </div>
-            <p className="text-foreground leading-relaxed">
-              Modern e-commerce platform for shoe retail featuring responsive design, product catalog with filtering and
-              search, shopping cart functionality, and brand partnerships section. Implemented with Next.js for
-              server-side rendering and optimal performance, focusing on clean UI/UX patterns and mobile-first design
-              principles. Demonstrates full-stack web development capabilities with attention to user experience and
-              conversion optimization.
-            </p>
-
-            {/* Solemate Screenshots */}
-            <div className="grid md:grid-cols-2 gap-4 pt-4">
-              <div className="relative aspect-video rounded-lg overflow-hidden border border-border">
-                <Image
-                  src="/images/screenshot-202025-11-13-20074143.png"
-                  alt="Solemate desktop hero section"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-              </div>
-              <div className="relative aspect-[9/16] md:aspect-video rounded-lg overflow-hidden border border-border">
-                <Image
-                  src="/images/screenshot-202025-11-13-20145210.png"
-                  alt="Solemate mobile view"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-              </div>
-              <div className="relative aspect-video rounded-lg overflow-hidden border border-border">
-                <Image
-                  src="/images/screenshot-202025-11-13-20140812.png"
-                  alt="Solemate product catalog"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-              </div>
-              <div className="relative aspect-[9/16] md:aspect-video rounded-lg overflow-hidden border border-border">
-                <Image
-                  src="/images/screenshot-202025-11-13-20142203.png"
-                  alt="Solemate mobile navigation"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              <Badge>Next.js</Badge>
-              <Badge>E-commerce</Badge>
-              <Badge>Responsive Design</Badge>
-              <Badge>UI/UX</Badge>
-            </div>
-          </motion.div>
-
-          {/* Finsight */}
-          <motion.div
-            variants={fadeInUp}
-            className="space-y-4 p-6 rounded-lg border border-border hover:border-foreground/20 transition-colors"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <h3 className="text-xl font-semibold text-foreground">Finsight - Financial Analytics Platform</h3>
-                <p className="text-sm text-muted-foreground mb-2">Next.js · Team Lead & PM</p>
-                <a
-                  href="https://github.com/shizzleclover"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-sm text-foreground hover:text-muted-foreground transition-colors"
-                >
-                  View on GitHub <ExternalLink className="h-3 w-3" />
-                </a>
-              </div>
-            </div>
-            <p className="text-foreground leading-relaxed">
-              Financial analytics and insights platform providing real-time data visualization and reporting tools. Led
-              frontend development and product management, coordinating with backend engineers to deliver comprehensive
-              financial dashboards. Implemented responsive data visualization components, user authentication, and API
-              integration for real-time financial data. Focused on performance optimization and intuitive user
-              interfaces for complex financial information.
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <Badge>Next.js</Badge>
-              <Badge>Frontend Lead</Badge>
-              <Badge>Product Management</Badge>
-              <Badge>Data Visualization</Badge>
-            </div>
-          </motion.div>
-
-          <motion.div
-            variants={fadeInUp}
-            className="space-y-4 p-6 rounded-lg border border-border hover:border-foreground/20 transition-colors"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <h3 className="text-xl font-semibold text-foreground">Chux - Flutter State Management</h3>
-                <p className="text-sm text-muted-foreground mb-2">Flutter · Open Source</p>
-                <a
-                  href="https://github.com/shizzleclover/chux"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-sm text-foreground hover:text-muted-foreground transition-colors"
-                >
-                  View on GitHub <ExternalLink className="h-3 w-3" />
-                </a>
-              </div>
-            </div>
-            <p className="text-foreground leading-relaxed">
-              Custom state management package for Flutter applications, built from the ground up to provide a
-              lightweight, performant alternative to existing solutions. Focuses on simplicity, type safety, and
-              predictable state updates. Open-source contribution demonstrating deep understanding of Flutter internals,
-              reactive programming patterns, and package development. Actively maintained and available for community
-              feedback and contributions.
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <Badge>Flutter</Badge>
-              <Badge>Open Source</Badge>
-              <Badge>State Management</Badge>
-              <Badge>Package Development</Badge>
-            </div>
-          </motion.div>
-
-          {/* NDA Notice */}
-          <motion.div
-            variants={fadeInUp}
-            className="p-6 rounded-lg border border-border bg-muted/30 hover:border-foreground/20 transition-colors"
-          >
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              <span className="font-medium text-foreground">Note on Confidential Projects:</span> Several mobile
-              applications and client projects I&apos;ve developed are bound by NDAs and cannot be publicly showcased.
-              These include enterprise mobile solutions, client-facing applications, and proprietary features I&apos;ve
-              architected and delivered. I&apos;m happy to discuss my approach, technical decisions, and outcomes in
-              confidential conversations.
-            </p>
-          </motion.div>
-        </div>
-      </motion.section>
-
-      <motion.section
-        className="container max-w-4xl mx-auto px-6 py-16"
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true, margin: "-100px" }}
-        variants={staggerContainer}
-      >
-        <motion.h2 variants={fadeInUp} className="text-sm uppercase tracking-wider text-muted-foreground mb-8">
-          Technology Stack
-        </motion.h2>
-
-        <div className="grid md:grid-cols-2 gap-8">
-          <motion.div variants={fadeInUp} className="space-y-4">
-            <h3 className="text-lg font-medium text-foreground">Mobile Development</h3>
-            <div className="flex flex-wrap gap-2">
-              <Badge>Flutter</Badge>
-              <Badge>React Native</Badge>
-              <Badge>Dart</Badge>
-              <Badge>Riverpod</Badge>
-              <Badge>Provider</Badge>
-              <Badge>Native APIs</Badge>
-              <Badge>Mobile UI/UX</Badge>
-            </div>
-          </motion.div>
-
-          <motion.div variants={fadeInUp} className="space-y-4">
-            <h3 className="text-lg font-medium text-foreground">Web Development</h3>
-            <div className="flex flex-wrap gap-2">
-              <Badge>Next.js</Badge>
-              <Badge>React.js</Badge>
-              <Badge>TypeScript</Badge>
-              <Badge>JavaScript</Badge>
-              <Badge>Tailwind CSS</Badge>
-              <Badge>HTML/CSS</Badge>
-              <Badge>Vite</Badge>
-            </div>
-          </motion.div>
-
-          <motion.div variants={fadeInUp} className="space-y-4">
-            <h3 className="text-lg font-medium text-foreground">Backend</h3>
-            <div className="flex flex-wrap gap-2">
-              <Badge>Node.js</Badge>
-              <Badge>Express</Badge>
-              <Badge>Python</Badge>
-              <Badge>Prisma</Badge>
-              <Badge>MongoDB</Badge>
-              <Badge>SQL</Badge>
-              <Badge>PHP</Badge>
-              <Badge>REST APIs</Badge>
-            </div>
-          </motion.div>
-
-          <motion.div variants={fadeInUp} className="space-y-4">
-            <h3 className="text-lg font-medium text-foreground">Cloud & Infrastructure</h3>
-            <div className="flex flex-wrap gap-2">
-              <Badge>AWS</Badge>
-              <Badge>Azure</Badge>
-              <Badge>Cloudflare</Badge>
-              <Badge>Firebase</Badge>
-              <Badge>Vercel</Badge>
-              <Badge>Git/GitHub</Badge>
-            </div>
-          </motion.div>
-
-          <motion.div variants={fadeInUp} className="space-y-4">
-            <h3 className="text-lg font-medium text-foreground">Product & Leadership</h3>
-            <div className="flex flex-wrap gap-2">
-              <Badge>Mobile Team Leadership</Badge>
-              <Badge>Product Strategy</Badge>
-              <Badge>Agile/Scrum</Badge>
-              <Badge>Technical Roadmapping</Badge>
-              <Badge>Sprint Planning</Badge>
-            </div>
-          </motion.div>
-
-          <motion.div variants={fadeInUp} className="space-y-4">
-            <h3 className="text-lg font-medium text-foreground">Tools & Practices</h3>
-            <div className="flex flex-wrap gap-2">
-              <Badge>Postman</Badge>
-              <Badge>Android Studio</Badge>
-              <Badge>VS Code</Badge>
-              <Badge>Notion</Badge>
-              <Badge>Code Review</Badge>
-              <Badge>CI/CD</Badge>
-            </div>
-          </motion.div>
-        </div>
-      </motion.section>
-
-      {/* Certifications */}
-      <motion.section
-        className="container max-w-4xl mx-auto px-6 py-16"
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true, margin: "-100px" }}
-        variants={staggerContainer}
-      >
-        <motion.h2 variants={fadeInUp} className="text-sm uppercase tracking-wider text-muted-foreground mb-8">
-          Certifications
-        </motion.h2>
-
-        <div className="space-y-6">
-          <motion.div
-            variants={fadeInUp}
-            className="flex items-start gap-6 p-6 rounded-lg border border-border hover:border-foreground/20 transition-colors"
-          >
-            <div className="relative w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden border border-border">
-              <Image
-                src="/images/image.png"
-                alt="Product Management Basics Certification"
-                fill
-                className="object-contain"
-                sizes="96px"
-              />
-            </div>
-            <div className="space-y-2">
-              <h3 className="text-lg font-semibold text-foreground">Product Management Basics</h3>
-              <p className="text-muted-foreground">Pendo x Mind the Product</p>
-              <p className="text-sm text-foreground leading-relaxed">
-                Certified in core product management principles including user research, product strategy, roadmap
-                planning, and metrics-driven decision making. Demonstrates formal training in product thinking and
-                customer-centric development practices.
-              </p>
-            </div>
-          </motion.div>
-        </div>
-      </motion.section>
-
-      {/* Education & Community */}
-      <motion.section
-        className="container max-w-4xl mx-auto px-6 py-16"
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true, margin: "-100px" }}
-        variants={staggerContainer}
-      >
-        <motion.h2 variants={fadeInUp} className="text-sm uppercase tracking-wider text-muted-foreground mb-8">
-          Education & Community
-        </motion.h2>
-
-        <div className="space-y-8">
-          <motion.div variants={fadeInUp} className="space-y-2">
-            <h3 className="text-xl font-semibold text-foreground">B.Sc. Computer Science</h3>
-            <p className="text-muted-foreground">Babcock University · Expected July 2026</p>
-          </motion.div>
-
-          <motion.div variants={fadeInUp} className="space-y-3">
-            <h3 className="text-lg font-medium text-foreground">Community Involvement</h3>
-            <ul className="space-y-3 text-foreground leading-relaxed">
-              <li className="pl-4 border-l-2 border-border">Google Developer Student Club (GDSC) Member</li>
-              <li className="pl-4 border-l-2 border-border">Google Developers Group (GDG) Ibadan Chapter Member</li>
-              <li className="pl-4 border-l-2 border-border">Internet Society (ISOC) Member</li>
-              <li className="pl-4 border-l-2 border-border">Peer Mentor - Programming & Calculus Support</li>
-            </ul>
-          </motion.div>
-
-          <motion.div variants={fadeInUp} className="space-y-3">
-            <h3 className="text-lg font-medium text-foreground">Teaching Experience</h3>
-            <ul className="space-y-3 text-foreground leading-relaxed">
-              <li className="pl-4 border-l-2 border-border">
-                Tutor, Larvae Coding Academy - Led students in fundamental programming concepts
-              </li>
-              <li className="pl-4 border-l-2 border-border">
-                Google Christmas Coding Camp Volunteer - Mentored students in computer basics and Scratch
-              </li>
-              <li className="pl-4 border-l-2 border-border">
-                Private Tutor - Taught Python, Scratch, and internet safety practices
-              </li>
-            </ul>
-          </motion.div>
-        </div>
-      </motion.section>
-
-      {/* Footer */}
-      <motion.footer
-        className="container max-w-4xl mx-auto px-6 py-16 border-t border-border"
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true }}
-        variants={fadeInUp}
-      >
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-          <div className="space-y-2">
-            <p className="text-foreground font-medium">Murewa Ajala</p>
-            <p className="text-sm text-muted-foreground">Mobile Developer & Technical Product Leader</p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Button variant="ghost" size="icon" asChild>
-              <a href="mailto:murewatajala@gmail.com" aria-label="Email">
-                <Mail className="h-5 w-5" />
-              </a>
-            </Button>
-            <Button variant="ghost" size="icon" asChild>
-              <a href="https://wa.me/2349012995866" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-                <MessageCircle className="h-5 w-5" />
-              </a>
-            </Button>
-            <Button variant="ghost" size="icon" asChild>
-              <a href="https://github.com/shizzleclover" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                <Github className="h-5 w-5" />
-              </a>
-            </Button>
-            <Button variant="ghost" size="icon" asChild>
-              <a
-                href="https://www.linkedin.com/in/murewa-ajala"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
+          {/* ============ LEFT PANEL (STICKY) ============ */}
+          <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-1/2 lg:flex-col lg:justify-between lg:py-24">
+            <div>
+              {/* Profile image */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5 }}
+                className="relative mb-8 w-28 h-28 rounded-full overflow-hidden ring-2 ring-primary/20 shadow-lg"
               >
-                <Linkedin className="h-5 w-5" />
-              </a>
-            </Button>
-            <Button variant="ghost" size="icon" asChild>
-              <a href="https://medium.com/@murewatajala" target="_blank" rel="noopener noreferrer" aria-label="Medium">
-                <FileText className="h-5 w-5" />
-              </a>
-            </Button>
-          </div>
+                <Image
+                  src="/profile.jpg"
+                  alt="Murewa Ajala"
+                  fill
+                  priority
+                  className="object-cover"
+                  sizes="112px"
+                />
+              </motion.div>
+
+              <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+                <a href="/" className="text-foreground hover:text-primary transition-colors">Murewa Ajala</a>
+              </h1>
+              <h2 className="mt-3 text-lg font-medium tracking-tight text-foreground/90 sm:text-xl">
+                Technical Product Manager
+              </h2>
+              <p className="mt-4 max-w-xs leading-relaxed text-muted-foreground">
+                I build scalable SaaS platforms, AI-native products, and Web3 infrastructure that solve real problems.
+              </p>
+
+              {/* Section Navigation */}
+              <nav className="nav hidden lg:block" aria-label="In-page jump links">
+                <ul className="mt-16 w-max">
+                  {["about", "experience", "projects"].map((section) => (
+                    <li key={section}>
+                      <a className="group flex items-center py-3" href={`#${section}`}>
+                        <span className="nav-indicator mr-4 h-px w-8 bg-muted-foreground/30 transition-all group-hover:w-16 group-hover:bg-primary group-focus-visible:w-16 group-focus-visible:bg-primary" />
+                        <span className="nav-text text-xs font-bold uppercase tracking-widest text-muted-foreground group-hover:text-primary group-focus-visible:text-primary">
+                          {section}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
+
+            {/* Social Links */}
+            <ul className="ml-1 mt-8 flex items-center gap-5" aria-label="Social media">
+              <li>
+                <a href="https://github.com/shizzleclover" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-muted-foreground hover:text-foreground transition-colors">
+                  <Github className="h-6 w-6" />
+                </a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/in/murewaajala/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-muted-foreground hover:text-foreground transition-colors">
+                  <Linkedin className="h-6 w-6" />
+                </a>
+              </li>
+              <li>
+                <a href="mailto:murewatajala@gmail.com" aria-label="Email" className="text-muted-foreground hover:text-foreground transition-colors">
+                  <Mail className="h-6 w-6" />
+                </a>
+              </li>
+              <li className="ml-2">
+                <ThemeToggle />
+              </li>
+            </ul>
+          </header>
+
+          {/* ============ RIGHT PANEL (SCROLLABLE) ============ */}
+          <main id="content" className="pt-24 lg:w-1/2 lg:py-24">
+
+            {/* ABOUT */}
+            <section id="about" className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24" aria-label="About me">
+              <StickyHeader>About</StickyHeader>
+              <div className="space-y-4">
+                <p>
+                  I am a Technical Product Manager and former Lead Engineer with 5 years building products across fintech, edtech, clinical AI, and Web3. I own the full product lifecycle, from market discovery and technical scoping through delivery and iteration.
+                </p>
+                <p>
+                  My core focus is on <HighlightLink>platform and developer experience</HighlightLink> work: API design, internal tooling, shared foundations, and the infrastructure that makes engineering teams faster.
+                </p>
+                <p>
+                  I think in <HighlightLink>MCP and agent interfaces</HighlightLink>, run AI-native workflows by default, and have shipped consistently in agile cross-functional teams where engineers are the primary customer. Currently building products at{" "}
+                  <HighlightLink href="https://cubbes.com">Cubbes Technologies</HighlightLink> (100k+ users) and my own ventures at{" "}
+                  <HighlightLink>Arcturian Limited</HighlightLink>.
+                </p>
+              </div>
+            </section>
+
+            {/* EXPERIENCE */}
+            <section id="experience" className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24" aria-label="Work experience">
+              <StickyHeader>Experience</StickyHeader>
+              <div>
+                <ol className="group/list">
+                  <ExperienceItem
+                    dateRange="2026"
+                    title="Technical PM & Web3 Lead"
+                    company="Jules Luxury"
+                    description="Directed product strategy for a dual Web2/Web3 luxury fashion ecosystem. Designed an automated pipeline where traditional online purchases invisibly mint Solana NFTs and allocate JLT token rewards. Managed dual EC2 and Vercel infrastructure, treasury operations, and admin tooling."
+                    tags={["Solana", "NFTs", "Next.js", "Tokenomics", "EC2"]}
+                  />
+                  <ExperienceItem
+                    dateRange="2026"
+                    title="Product Manager & Lead Dev"
+                    company="BMRMS"
+                    description="Owned the product vision for a Blockchain Medical Records Management System. Built the Next.js frontend and Solidity smart contracts. Delivered tamper-proof audit trails via IPFS storage and Ethereum, ensuring patient consent is permanently logged on-chain."
+                    tags={["Solidity", "IPFS", "React", "Node.js", "MongoDB"]}
+                  />
+                  <ExperienceItem
+                    dateRange="Jan 2026 - Present"
+                    title="Mobile Engineer (Product-Focused)"
+                    company="Cubbes Technologies"
+                    companyUrl="https://cubbes.com"
+                    description="Product-driven developer on Africa's top digital learning platform serving 100k+ users. Built the Pay fintech layer end-to-end (peer transfers, airtime top-ups) and a comprehensive AI study suite. Drove analytics instrumentation across 30+ core user actions."
+                    tags={["Flutter", "Fintech", "Analytics", "AI Features"]}
+                  />
+                  <ExperienceItem
+                    dateRange="2025 - Present"
+                    title="Co-Founder & Technical Product Lead"
+                    company="CortexAI"
+                    description="Leading product engineering for BRAIN, a retrieval-augmented AI framework for breast cancer diagnosis. Translated complex radiologist workflows into engineering PRDs. Built a React/Cornerstone.js frontend with DICOM rendering and a PHI-compliant backend API."
+                    tags={["PyTorch", "DICOM", "React", "Clinical AI"]}
+                  />
+                  <ExperienceItem
+                    dateRange="2025 - Present"
+                    title="Founder & Head of Product"
+                    company="Arcturian Limited"
+                    description="Tech venture studio building fintech and AI products for Africa. Defined product vision and roadmaps across Yami (P2P lending), Health OS (clinical AI copilot), and Basi (AI underwriting). Ran audit-and-fix cycles that resolved critical auth vulnerabilities pre-launch."
+                    tags={["Product Strategy", "NestJS", "PostgreSQL"]}
+                  />
+                  <ExperienceItem
+                    dateRange="Apr - Sep 2024"
+                    title="Product & Engineering Intern"
+                    company="Cardify (Fintech)"
+                    description="Contributed to a cross-border fintech processing 1M+ transactions. Identified a critical token expiry defect via support ticket analysis and helped rebuild the authentication flow. Introduced PR standards cutting review turnaround from 3 days to under 24 hours."
+                    tags={["Flutter", "BLoC", "Fintech", "Code Review"]}
+                  />
+                </ol>
+                <div className="mt-12">
+                  <Link href="/approach" className="inline-flex items-baseline font-semibold text-foreground group/link text-sm leading-tight hover:text-primary transition-colors">
+                    <span>Read My Full Approach{" "}
+                      <span className="inline-block">
+                        <ArrowUpRight className="inline-block h-4 w-4 shrink-0 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 ml-1" />
+                      </span>
+                    </span>
+                  </Link>
+                </div>
+              </div>
+            </section>
+
+            {/* PROJECTS */}
+            <section id="projects" className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24" aria-label="Selected projects">
+              <StickyHeader>Projects</StickyHeader>
+              <div>
+                <ul className="group/list">
+                  <ProjectItem
+                    title="Yami P2P Lending"
+                    url="https://yami.finance/demo"
+                    description="My own product venture tackling the student credit gap. Architected a 1:1 order-book matching marketplace with a proprietary behavioral trust scoring framework. 530+ automated tests, 17 database migrations, Paystack Ideathon finalist."
+                    tags={["NestJS", "Flutter", "PostgreSQL", "Redis"]}
+                    meta="Founder / Paystack Ideathon Finalist"
+                  />
+                  <ProjectItem
+                    title="BMRMS"
+                    url="https://github.com/shizzleclover/BMRMS-BE/"
+                    description="Blockchain Medical Records Management System. Built the Next.js frontend, Node.js backend, and Ethereum Solidity smart contracts. Patient consent and record access are permanently logged on-chain via IPFS, ensuring tamper-proof audit trails."
+                    tags={["Solidity", "IPFS", "React", "Node.js", "MongoDB"]}
+                    meta="PM & Lead Dev"
+                  />
+                  <ProjectItem
+                    title="Jules Luxury Fashion"
+                    description="Dual Web2/Web3 luxury e-commerce ecosystem. Automated Solana NFT minting from traditional purchases, Super Rare gamified drops, JLT crypto rewards, and full treasury management admin panels."
+                    tags={["Solana", "Next.js", "NFTs", "Vercel / EC2"]}
+                    meta="TPM & Web3 Architect"
+                    notice="Repository access disabled by project owner."
+                  />
+                  <ProjectItem
+                    title="BRAIN (CortexAI)"
+                    description="Explainable AI diagnostic framework for breast cancer using mammography. Modified SwinV2 Transformer with FAISS case retrieval, Cornerstone.js DICOM viewer, and PHI-compliant data routing. UCH clinical validation in preparation."
+                    tags={["PyTorch", "SwinV2", "FAISS", "Cornerstone.js"]}
+                    meta="Co-Founder / Technical Lead"
+                    notice="Private repository. Pre-publication research under NDA."
+                  />
+                  <ProjectItem
+                    title="CineAfrica"
+                    description="Full streaming platform built end-to-end. Frontend (Next.js), backend (Node.js), payment infrastructure (Paystack, Flutterwave, Stripe), anti-piracy tooling, and CI/CD deployment pipeline."
+                    tags={["Next.js", "Node.js", "Docker", "Stripe"]}
+                    meta="Technical Lead"
+                    notice="Codebase handed over to client post-delivery."
+                  />
+                  <ProjectItem
+                    title="Suncoop Solar Finance"
+                    description="Full-stack solar finance PWA covering onboarding, KYC (Prembly/VerifyME), wallet funding, BNPL checkout, and solar crowdfunding. Integrated Nomba OAuth2 payments and Sendchamp messaging."
+                    tags={["NestJS", "Next.js", "PostgreSQL", "Fly.io"]}
+                    meta="Full-Stack / Client Project"
+                    notice="Codebase handed over to client post-delivery."
+                  />
+                </ul>
+              </div>
+            </section>
+
+            {/* FOOTER ON MOBILE */}
+            <footer className="max-w-md pb-16 text-sm text-muted-foreground/80 sm:pb-0">
+              <p>
+                Built with <HighlightLink href="https://nextjs.org">Next.js</HighlightLink>,{" "}
+                <HighlightLink href="https://tailwindcss.com">Tailwind CSS</HighlightLink>, and{" "}
+                <HighlightLink href="https://www.framer.com/motion/">Framer Motion</HighlightLink>. Deployed on{" "}
+                <HighlightLink href="https://vercel.com">Vercel</HighlightLink>.
+              </p>
+            </footer>
+          </main>
         </div>
-      </motion.footer>
-    </main>
+      </div>
+
+      {/* Subtle FluidGlass background */}
+      <div className="fixed inset-0 pointer-events-none z-0 opacity-10">
+        <FluidGlass mode="lens" lensProps={{ scale: 0.25, ior: 1.15, thickness: 5, chromaticAberration: 0.1, anisotropy: 0.01 }} />
+      </div>
+    </div>
+  )
+}
+
+/* ========== REUSABLE COMPONENTS ========== */
+
+function StickyHeader({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-background/75 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0">
+      <h2 className="text-sm font-bold uppercase tracking-widest text-foreground lg:sr-only">{children}</h2>
+    </div>
+  )
+}
+
+function HighlightLink({ href, children }: { href?: string; children: React.ReactNode }) {
+  if (href) {
+    return <a href={href} target="_blank" rel="noopener noreferrer" className="font-medium text-foreground hover:text-primary transition-colors">{children}</a>
+  }
+  return <span className="font-medium text-foreground">{children}</span>
+}
+
+function ExperienceItem({
+  dateRange, title, company, companyUrl, description, tags,
+}: {
+  dateRange: string; title: string; company: string; companyUrl?: string; description: string; tags: string[]
+}) {
+  return (
+    <li className="mb-12">
+      <div className="group relative grid pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
+        <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-card lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg" />
+        <header className="z-10 mb-2 mt-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground sm:col-span-2">
+          {dateRange}
+        </header>
+        <div className="z-10 sm:col-span-6">
+          <h3 className="font-medium leading-snug text-foreground">
+            <div>
+              {companyUrl ? (
+                <a className="inline-flex items-baseline font-medium leading-tight text-foreground group/link text-base hover:text-primary transition-colors" href={companyUrl} target="_blank" rel="noopener noreferrer">
+                  <span>{title} · <span className="inline-block">{company}<ArrowUpRight className="inline-block h-4 w-4 shrink-0 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 ml-1 translate-y-px" /></span></span>
+                </a>
+              ) : (
+                <span className="inline-flex items-baseline font-medium leading-tight text-foreground text-base">{title} · {company}</span>
+              )}
+            </div>
+          </h3>
+          <p className="mt-2 text-sm leading-normal">{description}</p>
+          <ul className="mt-2 flex flex-wrap" aria-label="Technologies used">
+            {tags.map((tag) => (
+              <li key={tag} className="mr-1.5 mt-2">
+                <div className="flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-medium leading-5 text-primary">{tag}</div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </li>
+  )
+}
+
+function ProjectItem({
+  title, url, description, tags, meta, notice,
+}: {
+  title: string; url?: string; description: string; tags: string[]; meta: string; notice?: string
+}) {
+  return (
+    <li className="mb-12">
+      <div className="group relative grid gap-4 pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
+        <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-card lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg" />
+        <div className="z-10 sm:order-2 sm:col-span-6">
+          <h3>
+            {url ? (
+              <a className="inline-flex items-baseline font-medium leading-tight text-foreground group/link text-base hover:text-primary transition-colors" href={url} target="_blank" rel="noopener noreferrer">
+                <span>{title}{" "}<span className="inline-block"><ArrowUpRight className="inline-block h-4 w-4 shrink-0 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 ml-1 translate-y-px" /></span></span>
+              </a>
+            ) : (
+              <span className="inline-flex items-baseline font-medium leading-tight text-foreground text-base">{title}</span>
+            )}
+          </h3>
+          <p className="mt-2 text-sm leading-normal">{description}</p>
+          {notice && (
+            <p className="mt-2 text-xs italic text-muted-foreground/70">{notice}</p>
+          )}
+          <ul className="mt-2 flex flex-wrap" aria-label="Technologies used">
+            {tags.map((tag) => (
+              <li key={tag} className="mr-1.5 mt-2">
+                <div className="flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-medium leading-5 text-primary">{tag}</div>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="z-10 sm:order-1 sm:col-span-2 flex items-start">
+          <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mt-1">{meta}</span>
+        </div>
+      </div>
+    </li>
   )
 }
